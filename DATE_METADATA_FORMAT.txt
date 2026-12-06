@@ -1,0 +1,33 @@
+ALPHA GALLERY — photos.txt FORMAT
+
+NORMAL POSTS
+- Edit photos.txt only for ordinary posts.
+- Put one or more media URLs in a post block.
+- Separate post blocks with a line containing only: $
+- Use direct image/video/audio/file URLs or YouTube links.
+- GitHub /blob/ file links are automatically converted to raw.githubusercontent.com where possible.
+- If no manual date is supplied, the gallery checks supported JPEG EXIF date metadata and dates in filenames. If neither exists, the item appears under Undated.
+
+EXAMPLE WITHOUT A MANUAL DATE
+https://example.com/2026-12-04-photo.jpg
+https://example.com/second-photo.jpg
+$
+A title or caption can be written on its own line before the media URLs.
+https://example.com/clip.mp4
+$
+
+MANUAL DATE — USE ONLY WHEN NEEDED
+$date 2026-12-04$
+https://example.com/photo-without-date.jpg
+https://example.com/another-photo.jpg
+$
+
+MANUAL DATE AND TIME
+$date 2026-12-04T18:35:00+06:00$
+https://example.com/memory.jpg
+$
+
+Manual dates override detected dates. Do not add a $date block when the media already has the correct capture date.
+
+LONG VIDEOS
+Use the website's dedicated “Long video” button only for a long video made from ordered, compatible fragmented MP4 (fMP4) segments. This is separate from normal posts in photos.txt. The saved long-video record is currently stored in that browser's IndexedDB, not in photos.txt, so it is device/browser-local.

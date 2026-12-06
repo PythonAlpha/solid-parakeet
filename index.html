@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="ALPHA GALLERY — one place for every memory.">
+  <title>ALPHA GALLERY</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Alpha Gallery home"><span class="brand-mark" aria-hidden="true">A</span><span>ALPHA <b>GALLERY</b></span></a>
+    <div class="top-actions">
+      <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search memories" aria-label="Search memories" autocomplete="off"></label>
+      <button class="icon-btn" id="filterToggle" aria-label="Filters" title="Filters">☷</button>
+      <button class="long-video-btn" id="longVideoButton" title="Add a long video"><span aria-hidden="true">＋</span><span>Long video</span></button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="toolbar">
+      <div><h1>Memories</h1><p id="itemCount" class="muted">Loading your gallery…</p></div>
+      <div class="view-controls">
+        <select id="timelineMode" aria-label="Timeline grouping"><option value="all">Timeline</option><option value="day">Day</option><option value="month">Month</option><option value="year">Year</option></select>
+        <select id="typeFilter" aria-label="Filter media type"><option value="all">All media</option><option value="photo">Photos</option><option value="video">Videos</option><option value="segmented">Long videos</option><option value="youtube">YouTube</option><option value="audio">Audio</option><option value="document">Files</option></select>
+      </div>
+    </div>
+    <div id="filterPanel" class="filter-panel hidden">
+      <label>From <input type="date" id="dateFrom"></label><label>To <input type="date" id="dateTo"></label>
+      <button class="text-btn" id="clearFilters">Clear</button>
+    </div>
+    <div id="gallery" class="gallery" aria-live="polite"></div>
+    <div id="emptyState" class="empty hidden"><div class="empty-icon">✦</div><h2>Your memories will appear here</h2><p>Add your normal photos, videos, audio and links to <code>photos.txt</code>, then publish the updated file.</p></div>
+  </main>
+
+  <dialog id="longVideoDialog" class="dialog">
+    <form id="longVideoForm">
+      <div class="dialog-head"><div><span class="eyebrow">SPECIAL MEDIA</span><h2>Add a long video</h2></div><button type="button" class="close-btn" id="longVideoClose" aria-label="Close">×</button></div>
+      <label class="field"><span>Video title</span><input name="title" required placeholder="Video title"></label>
+      <label class="field"><span>Thumbnail URL (optional)</span><input name="thumbnail" type="url" placeholder="https://…"></label>
+      <label class="field"><span>Compatible MSE MIME type</span><input name="mimeType" value='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'></label>
+      <label class="field"><span>Initialization segment URL (optional)</span><input name="init" type="url" placeholder="https://…"></label>
+      <label class="field"><span>Ordered video segment URLs — one per line</span><textarea name="segments" required rows="6" placeholder="https://…/part-001.m4s&#10;https://…/part-002.m4s"></textarea></label>
+      <label class="field"><span>Date (optional)</span><input name="date" type="datetime-local"></label>
+      <p class="hint">Use compatible fragmented MP4 segments from one continuous stream. Ordinary separate MP4 files cannot simply be joined in the browser.</p>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="longVideoCancel">Cancel</button><button class="primary-btn" type="submit">Save long video</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="viewerDialog" class="viewer">
+    <button class="viewer-close" id="viewerClose" aria-label="Close viewer">×</button>
+    <button class="viewer-arrow prev" id="viewerPrev" aria-label="Previous">‹</button>
+    <div id="viewerBody"></div>
+    <button class="viewer-arrow next" id="viewerNext" aria-label="Next">›</button>
+    <div class="viewer-meta" id="viewerMeta"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

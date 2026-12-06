@@ -1,0 +1,9 @@
+# ALPHA GALLERY — NORMAL POSTS
+# Add one or more media URLs in a post block. Separate posts with a line containing only: $
+# Exact capture dates are detected from supported image EXIF metadata or dated filenames.
+# Only add a $date block when you need to manually assign/override a date.
+# Example manual date block:
+# $date 2026-12-04T18:35:00+06:00$
+# https://example.com/photo-with-unknown-date.jpg
+# https://example.com/another-photo.jpg
+# $
