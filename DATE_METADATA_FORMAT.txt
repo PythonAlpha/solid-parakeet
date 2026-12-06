@@ -1,33 +1,18 @@
-ALPHA GALLERY — photos.txt FORMAT
+ALPHA GALLERY — SIMPLE DATE FORMAT
 
-NORMAL POSTS
-- Edit photos.txt only for ordinary posts.
-- Put one or more media URLs in a post block.
-- Separate post blocks with a line containing only: $
-- Use direct image/video/audio/file URLs or YouTube links.
-- GitHub /blob/ file links are automatically converted to raw.githubusercontent.com where possible.
-- If no manual date is supplied, the gallery checks supported JPEG EXIF date metadata and dates in filenames. If neither exists, the item appears under Undated.
+Use one line per media item in media.txt.
 
-EXAMPLE WITHOUT A MANUAL DATE
-https://example.com/2026-12-04-photo.jpg
-https://example.com/second-photo.jpg
-$
-A title or caption can be written on its own line before the media URLs.
-https://example.com/clip.mp4
-$
+1) A date is optional. Put it before the URL, separated by |:
+2026-12-01 | https://example.com/photo.jpg
 
-MANUAL DATE — USE ONLY WHEN NEEDED
-$date 2026-12-04$
-https://example.com/photo-without-date.jpg
-https://example.com/another-photo.jpg
-$
+2) If the media has a usable date in its filename or supported JPEG EXIF metadata, just add the URL:
+https://example.com/20261201_photo.jpg
 
-MANUAL DATE AND TIME
-$date 2026-12-04T18:35:00+06:00$
-https://example.com/memory.jpg
-$
+3) If no date can be detected, the gallery estimates the date from nearby dated items in the same file. It uses the closest dated line. If the item is exactly between two dated lines, it uses the date from the following line. Items after the last dated line inherit the last date.
 
-Manual dates override detected dates. Do not add a $date block when the media already has the correct capture date.
+No dollar signs, date blocks, time, or post separators are needed.
 
-LONG VIDEOS
-Use the website's dedicated “Long video” button only for a long video made from ordered, compatible fragmented MP4 (fMP4) segments. This is separate from normal posts in photos.txt. The saved long-video record is currently stored in that browser's IndexedDB, not in photos.txt, so it is device/browser-local.
+IMPORTANT LIMITS
+- JPEG EXIF dates can only be read when the image host permits cross-origin access (CORS).
+- Video capture metadata is not consistently exposed by browsers for remote video URLs. For videos or YouTube links, use the optional YYYY-MM-DD | URL prefix when an exact date matters, or let nearby-date inference assign one.
+- Use direct media URLs, not webpage URLs. GitHub /blob/ links are automatically converted to raw links.

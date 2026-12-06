@@ -1,35 +1,42 @@
-ALPHA GALLERY
+ALPHA GALLERY — CLEAN TIMELINE EDITION
 ONE PLACE. EVERY MEMORY.
 
 FILES
-- index.html — page structure
-- style.css — responsive visual design
-- script.js — text-file parser, timeline, media viewer and long-video player
-- data.js — local IndexedDB storage for long-video records
-- photos.txt — edit this file to add normal posts and media links
-- DATE_METADATA_FORMAT.txt — text-file syntax reference
+- index.html — gallery structure
+- style.css — responsive interface and scroll-aware header
+- script.js — media.txt parser, date inference, timeline and viewer
+- media.txt — the single content file for every media type
+- DATE_METADATA_FORMAT.txt — simple date syntax and limitations
 
-NORMAL CONTENT WORKFLOW
-1. Add or edit media URLs in photos.txt.
-2. Separate posts with a line containing only $.
-3. Do not enter a manual date when the media already has the correct date metadata.
-4. When a date is missing or must be overridden, put a $date ...$ line at the beginning of that post block.
-5. Publish photos.txt together with the other files in the repository. Refresh the site to load the new content.
+ADDING CONTENT
+Edit media.txt. Put one URL on each line. Photos, videos, YouTube links, audio and other files all go in this one file.
 
-The general-purpose add (+) button, side navigation and bottom navigation have been removed. The only add control is the dedicated Long video button.
+Optional explicit date:
+2026-12-01 | https://example.com/photo.jpg
 
-IMAGE DISPLAY FIXES
-- GitHub /blob/ media URLs are converted to raw.githubusercontent.com URLs.
-- Image detection uses URL path extensions rather than the full query string.
-- Image elements have an explicit fallback when a remote host blocks or fails the request.
-- Supported JPEG EXIF date tags are checked when the remote server permits CORS. Filename date detection is the fallback.
-- If a remote host blocks cross-origin image access, use its direct/raw image URL or a host that allows public image embedding. A web page URL is not the same as a direct image URL.
+The date is only YYYY-MM-DD. No time, dollar signs, blocks or separators between posts are required. If the date is already present in a supported filename or JPEG EXIF metadata, just add the URL.
 
-LONG VIDEO LIMITATION
-The dedicated long-video tool expects compatible fragmented MP4 segments with matching codec and timestamps, plus an initialization segment when required. It cannot join unrelated complete MP4 files. Segment requests need CORS permission. Long-video entries created with the button are stored in that browser's IndexedDB and do not automatically sync to other devices or browsers.
+DATE ESTIMATION
+1. Explicit YYYY-MM-DD date in media.txt has highest priority.
+2. Otherwise, the gallery checks a date in the URL filename.
+3. For JPEG photos, it also attempts to read EXIF capture date when the host allows CORS.
+4. If no date is found, it uses the closest dated media item above or below it in the order of media.txt. If equally close, it chooses the following item. Items after the final dated item inherit the last known date.
+5. Media with no known or neighbouring date remains Undated.
 
-HOSTING AND STORAGE
-Normal gallery posts are read from photos.txt, so media stays hosted at its original URLs. GitHub Pages hosts the gallery files, not unlimited video/image storage. Browser, network, codec, provider and CORS limits still apply. There is no application-level item-count cap.
+This inference follows the order of entries in media.txt before the gallery sorts items into the timeline. It is a practical estimate, not recovered original metadata.
+
+HEADER BEHAVIOUR
+The compact top bar hides while the page scrolls down and reappears when the user scrolls back up. It remains visible near the top of the page. There is no add button: all content is managed in media.txt.
+
+MEDIA DISPLAY
+- GitHub /blob/ links are converted to raw.githubusercontent.com links.
+- Image previews use lazy loading and show a fallback if a host blocks or fails the image.
+- YouTube links use YouTube thumbnail and embed endpoints.
+- Direct video and audio URLs open in the native browser player.
+- Other links open as files in a new tab.
+
+REAL-WORLD LIMITS
+Remote media hosts must permit public embedding. Some hosts block hotlinking, CORS requests, or browser playback. A video file's original capture date is not consistently available to browser JavaScript through a remote URL; use the optional YYYY-MM-DD prefix when that date matters. GitHub Pages hosts this gallery, not unlimited media storage. Browser, bandwidth, provider and codec limits still apply. No artificial application-level item-count cap is imposed.
 
 TESTING
-This revision has been syntax-checked, but not fully QA-tested on physical Android, iOS, tablet and desktop devices. Test representative image hosts and media links after publishing. Keep independent copies of important media.
+JavaScript syntax is checked, but the site still needs testing with your actual media URLs and on physical Android, tablet and desktop screens.

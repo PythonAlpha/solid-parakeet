@@ -1,0 +1,13 @@
+# ALPHA GALLERY — ALL MEDIA IN ONE FILE
+# Add one media URL per line. Photos, videos, YouTube, audio and files all belong here.
+# Optional date format: YYYY-MM-DD | https://direct-media-link
+# Example:
+# 2026-12-01 | https://example.com/photo-one.jpg
+# https://example.com/photo-with-date-in-its-filename-20261201.jpg
+# https://youtu.be/VIDEO_ID
+# https://example.com/video.mp4
+# https://example.com/audio.mp3
+#
+# If a line has no date, the gallery checks the media filename and supported JPEG EXIF metadata.
+# If still unknown, it inherits the nearest dated item in this file; ties go to the following item.
+# Undated items after the final dated item inherit the last known date.
