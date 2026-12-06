@@ -7,3 +7,6 @@
 # https://example.com/photo-with-unknown-date.jpg
 # https://example.com/another-photo.jpg
 # $
+$date 2026-12-06T12:56:00+60:00$
+https://github.com/PythonAlpha/solid-parakeet/blob/main/IMG-20261130-WA0001.jpg
+$
